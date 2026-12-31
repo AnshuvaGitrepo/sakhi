@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Color Emoji",sans-serif;color:#1d2438;font-size:10.4pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,.pop{font-family:Poppins,"Noto Color Emoji",sans-serif}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.inner{padding:30mm 16mm 22mm}
+/* header/footer */
+.hbar{position:absolute;top:0;left:0;right:0;height:19mm;background:linear-gradient(90deg,#0d1530,#16224a);border-bottom:2.2px solid #d4ad3f;display:flex;align-items:center;justify-content:space-between;padding:0 16mm;color:#fff}
+.hbar .t{font-family:Poppins;font-weight:600;font-size:13.5pt}
+.hbar img{width:11mm;height:11mm;border-radius:50%;border:1.5px solid #d4ad3f;object-fit:cover}
+.foot{position:absolute;bottom:0;left:0;right:0;height:13mm;border-top:1px solid #e6e0cf;display:flex;align-items:center;justify-content:space-between;padding:0 16mm;font-size:8pt;color:#6b7280}
+.foot .l{display:flex;align-items:center;gap:7px}
+.foot img{width:6.5mm;height:6.5mm;border-radius:50%;object-fit:cover;border:1px solid #d4ad3f}
+h2{font-size:14.5pt;color:#0d1530;margin:0 0 3mm;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d4ad3f,rgba(212,173,63,0))}
+h3{font-size:11pt;color:#16224a;margin:4mm 0 2mm}
+p{margin:0 0 2.6mm}
+.lead{font-size:11pt;color:#16224a}
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:10px;overflow:hidden;border:1px solid #e3e6ef;margin:2mm 0 4mm;font-size:9.4pt}
+th{background:#16224a;color:#fff;text-align:left;padding:7px 9px;font-family:Poppins;font-weight:600;font-size:9.2pt}
+td{padding:6.5px 9px;border-top:1px solid #eceef4;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfd}
+.ok{color:#0f7a54;font-weight:700}.no{color:#b42318;font-weight:700}
+/* cards */
+.card{background:#f5f6f9;border-radius:10px;padding:4mm 5mm;margin:0 0 3.5mm}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding-left:15px;position:relative;margin:1.4mm 0}
+.card li::before{content:"▸";color:#d4ad3f;position:absolute;left:0;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.pill{display:inline-block;font-family:"DejaVu Sans Mono",monospace;font-size:8.4pt;background:#0d1530;color:#f0d27a;border-radius:6px;padding:1px 7px;margin:1px 0}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:8.3pt;background:#0d1530;color:#f0d27a;border-radius:8px;padding:3mm 4mm;white-space:pre-wrap;word-break:break-all;margin:2mm 0 3mm}
+.note{background:#fff7e6;border-left:4px solid #e0a019;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+.alert{background:#fdecec;border-left:4px solid #c62828;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+.good{background:#e8f6f0;border-left:4px solid #0f7a54;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+/* flow */
+.flow{background:linear-gradient(135deg,#0d1530,#16224a);border-radius:12px;padding:5mm;display:flex;align-items:stretch;gap:2.5mm;margin:2mm 0 4mm}
+.flow .st{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(212,173,63,.45);border-radius:9px;padding:3mm;color:#fff;font-size:8.6pt;text-align:center}
+.flow .st b{display:block;font-family:Poppins;color:#f0d27a;font-size:9.6pt;margin:1mm 0}
+.flow .st .e{font-size:16pt}
+.flow .ar{color:#d4ad3f;font-size:16pt;align-self:center}
+.flow .st.x{border-color:#e05a5a;background:rgba(224,90,90,.12)}
+.flow .st.x b{color:#ff9a9a}
+/* numbered checklist */
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#f5f6f9;border-radius:10px;padding:3.2mm 4mm 3.2mm 14mm;position:relative;margin:0 0 2.6mm}
+.steps li::before{content:counter(s);position:absolute;left:3.5mm;top:3mm;width:7mm;height:7mm;border-radius:50%;background:#0d1530;color:#f0d27a;font-family:Poppins;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.steps li b.h{font-family:Poppins;color:#16224a;display:block;margin-bottom:.5mm}
+/* cover */
+.hero{height:150mm;background:linear-gradient(160deg,#0d1530 0%,#16224a 70%,#1d2d5e 100%);position:relative;color:#fff;padding:20mm 16mm 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(212,173,63,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,173,63,.07) 1px,transparent 1px);background-size:9mm 9mm}
+.hero>*{position:relative}
+.tag{display:inline-block;border:1px solid #d4ad3f;color:#f0d27a;border-radius:99px;padding:1.2mm 4mm;font-size:8.6pt;letter-spacing:.8px;text-transform:uppercase;font-weight:600}
+.logo-c{position:absolute;right:16mm;top:16mm;width:34mm;height:34mm;border-radius:50%;border:2.5px solid #d4ad3f;box-shadow:0 0 0 5px rgba(212,173,63,.18);object-fit:cover}
+.hero h1{font-size:30pt;line-height:1.12;margin:8mm 0 3mm;font-weight:700}
+.hero h1 span{color:#f0d27a;display:block}
+.hero .sub{font-size:11.5pt;color:#cdd3e6;max-width:135mm}
+.chips{display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:6mm}
+.chips span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:1.3mm 3.6mm;font-size:8.8pt}
+.by{margin-top:6mm;font-size:9.4pt;color:#cdd3e6}.by b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:-19mm 16mm 0;position:relative}
+.stat{background:#fff;border-radius:11px;border-top:3.5px solid #d4ad3f;box-shadow:0 6px 18px rgba(13,21,48,.14);padding:4mm 3mm;text-align:center}
+.stat .v{font-family:Poppins;font-weight:700;font-size:21pt;color:#0d1530;line-height:1.1}
+.stat .k{font-size:8.4pt;color:#5b6478;margin-top:1mm}
+.tldr{margin:7mm 16mm 0;border:2px solid #d4ad3f;border-radius:12px;padding:4.5mm 5.5mm;background:#fffcf3}
+.tldr b.h{font-family:Poppins;color:#0d1530;font-size:11pt}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 16mm 0}
+.vd{border-radius:11px;padding:4mm;background:#f5f6f9;border:1px solid #e3e6ef}
+.vd .q{font-size:8.8pt;color:#5b6478}.vd .a{font-family:Poppins;font-weight:700;font-size:15pt;margin:1mm 0}
+.vd .a.g{color:#0f7a54}.vd .d{font-size:8.6pt;color:#40485c}
+.src{display:flex;gap:4mm;align-items:center;background:#f5f6f9;border-radius:10px;padding:3mm;margin:0 0 3mm}
+.src img{width:22mm;height:22mm}
+.src .u{font-family:"DejaVu Sans Mono",monospace;font-size:7.6pt;color:#16224a;word-break:break-all}
+.small{font-size:8.8pt;color:#5b6478}
+.tight{font-size:9.7pt;line-height:1.42}.tight .steps li{padding:2.5mm 4mm 2.5mm 14mm;margin-bottom:2mm}.tight .steps li::before{top:2.4mm}.tight .flow{padding:4mm;margin-bottom:3mm}.tight table{margin-bottom:3mm}.tight .lead{font-size:10.4pt}.tight .code{padding:2.5mm 4mm}
+/* compact layout for the pages that grew with the 1.1.0 update section (same look, slightly tighter) */
+.page.dense .inner{padding-top:27mm}
+.page.dense .lead{font-size:10.2pt;margin:0 0 2mm}
+.page.dense h2{margin-bottom:2mm}
+.page.dense h3{margin:2.6mm 0 1.4mm}
+.page.dense table{font-size:8.7pt;margin:1.5mm 0 3mm}
+.page.dense th{padding:5px 8px;font-size:8.7pt}
+.page.dense td{padding:4.2px 8px}
+.page.dense .steps li{padding:2.3mm 3.5mm 2.3mm 13mm;margin:0 0 1.8mm;font-size:9pt}
+.page.dense .steps li::before{top:2.2mm}
+.page.dense .note,.page.dense .good{padding:2.2mm 3.5mm;margin:0 0 2.4mm;font-size:9pt}
+.page.dense .code{font-size:7.6pt;padding:2.2mm 3.5mm;margin:1.5mm 0 2mm}
+.page.dense .card{padding:3mm 4mm;margin:0 0 2.6mm}
+.page.dense .card li{margin:.9mm 0}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="page">
+ <div class="hero">
+  <span class="tag">🔐 Privacy &amp; Security Brief</span>
+  <img class="logo-c" src="logo.jpg">
+  <h1>Sakhi Period Tracker<span>Is it safe and private?</span></h1>
+  <div class="sub">What the app can and cannot do on your phone, which phone settings it uses, where your data is kept, and how to check all of this yourself before and after installing.</div>
+  <div class="chips"><span>📱 Android 7+</span><span>📦 Version 1.1.0</span><span>✈️ Works fully offline</span><span>🇮🇳 English · हिन्दी · বাংলা</span></div>
+  <div class="by">Prepared by <b>Anshuva Samanta</b> · 31 December 2026</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="v">0</div><div class="k">📤 bytes of your data<br>ever sent</div></div>
+  <div class="stat"><div class="v">6</div><div class="k">🔑 permissions: 4 for reminders, 2 for updates</div></div>
+  <div class="stat"><div class="v">0</div><div class="k">📡 servers, accounts, ads or trackers</div></div>
+  <div class="stat"><div class="v">100%</div><div class="k">📲 of your data stays on this phone</div></div>
+ </div>
+ <div class="tldr"><b class="h">⚡ TL;DR</b><br>
+  Your period dates, symptoms and notes are kept in the app's private storage on your phone and nowhere else. Since version 1.1.0 Sakhi uses the internet for one thing only: when you tap <b>Check for updates</b>, it asks GitHub whether a newer Sakhi exists and, if you agree, downloads it. That request carries <b>none</b> of your data. The only way data leaves the app is when <b>you</b> tap “Save backup file” and choose where to save it. The app needs only notification and reminder permissions. It cannot see your location, contacts, photos, messages, camera or microphone.
+ </div>
+ <div class="verdicts">
+  <div class="vd"><div class="q">📤 Does it send data to any server?</div><div class="a g">✅ No</div><div class="d">It goes online only to check GitHub for its own updates, and never sends your data.</div></div>
+  <div class="vd"><div class="q">👀 Can it read other things on my phone?</div><div class="a g">✅ No</div><div class="d">No access to contacts, photos, location, SMS or calls.</div></div>
+  <div class="vd"><div class="q">🛡️ Is it safe to install?</div><div class="a g">✅ Yes</div><div class="d">Do the 2-minute checks on page 5 first.</div></div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>1 / 8</div></div>
+</div>
+
+<!-- 2 PERMISSIONS -->
+<div class="page dense">
+ <div class="hbar"><div class="t">🔑 Permissions the app uses</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>🔑 What Sakhi is allowed to do</h2>
+  <p class="lead">Sakhi asks for 6 Android permissions: 4 for reminders and 2 for updating itself. None of them lets the app read personal information.</p>
+  <table>
+   <tr><th style="width:27%">Permission</th><th>What it is used for</th><th style="width:22%">Asked on screen?</th></tr>
+   <tr><td><b>🔔 Notifications</b><br><span class="pill">POST_NOTIFICATIONS</span></td><td>Shows the reminders 2 days before, 1 day before and on the day of your period, plus any optional pill or pad-change reminders.</td><td>Yes, on Android 13 and newer. If you tap Don't allow, the app still works but sends no reminders.</td></tr>
+   <tr><td><b>🔄 Run at startup</b><br><span class="pill">RECEIVE_BOOT_COMPLETED</span></td><td>After the phone restarts, Android clears all alarms. This lets Sakhi set your reminders again. It does nothing else.</td><td>No. Android gives it automatically because it is harmless.</td></tr>
+   <tr><td><b>⏰ Exact alarms</b><br><span class="pill">SCHEDULE_EXACT_ALARM</span></td><td>Lets reminders ring at the exact minute. <b>Only requested on Android 12 / 12L.</b> On other versions Sakhi uses normal alarms, which may arrive a few minutes late.</td><td>No.</td></tr>
+   <tr><td><b>📳 Vibrate</b><br><span class="pill">VIBRATE</span></td><td>Lets the phone vibrate when a reminder arrives.</td><td>No.</td></tr>
+   <tr><td><b>🌐 Internet</b><br><span class="pill">INTERNET</span></td><td>Used <b>only</b> for <b>Check for updates</b> (GitHub). No cycle data, diary or profile is ever sent.</td><td>No. Used only when you check for updates.</td></tr>
+   <tr><td><b>📲 Install updates</b><br><span class="pill">REQUEST_INSTALL_PACKAGES</span></td><td>Hands Sakhi's own checked update to Android's installer; you still tap <b>Update</b>.</td><td>Yes, once (“Install unknown apps”).</td></tr>
+  </table>
+  <h3>🚫 Permissions Sakhi does NOT have</h3>
+  <div class="grid2">
+   <div class="card"><ul>
+    <li><b>Location</b>: does not know where you are</li>
+    <li><b>Contacts &amp; call logs</b>: cannot see who you know or call</li>
+    <li><b>SMS / messages</b>: cannot read or send messages</li>
+   </ul></div>
+   <div class="card"><ul>
+    <li><b>Camera &amp; microphone</b>: cannot see or hear anything</li>
+    <li><b>Photos, videos &amp; files</b>: cannot browse your storage</li>
+    <li><b>Accounts / Google sign-in</b>: no login, no account</li>
+    <li><b>Advertising ID</b>: no ads, no tracking</li>
+   </ul></div>
+  </div>
+  <div class="good">✅ Because these permissions are missing from the app's manifest, Android will never show a pop-up asking for them, and the app has no way to use them.</div>
+  <div class="note">💡 <b>Saving and restoring a backup needs no storage permission.</b> Sakhi opens Android's own file picker, and you choose the one file to save or open. The app gets access to that single file only, once.</div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>2 / 8</div></div>
+</div>
+
+<!-- 3 DATA -->
+<div class="page">
+ <div class="hbar"><div class="t">🗂️ Where your data lives</div><img src="logo.jpg"></div>
+ <div class="inner tight">
+  <h2>🗂️ What is stored, and where</h2>
+  <p class="lead">Everything you log is saved in Sakhi's private storage area on your phone. Android keeps each app's private storage sealed off, so other apps cannot read it.</p>
+  <div class="flow">
+   <div class="st"><div class="e">✍️</div><b>You log</b>Period dates, flow, symptoms, mood, notes</div><div class="ar">➜</div>
+   <div class="st"><div class="e">📱</div><b>Sakhi app</b>Calculates predictions on the phone</div><div class="ar">➜</div>
+   <div class="st"><div class="e">🔒</div><b>Private storage</b>One file inside the app's sealed folder</div><div class="ar">➜</div>
+   <div class="st x"><div class="e">🌐</div><b>Internet</b>Only for update checks; your data is never sent</div>
+  </div>
+  <table>
+   <tr><th style="width:26%">Data</th><th style="width:38%">Where it is kept</th><th>Who can see it</th></tr>
+   <tr><td>Period days, symptoms, mood, notes, weight, temperature, name, settings</td><td><span class="pill">sakhi_data.json</span> in the app's private folder, plus one automatic safety copy</td><td>Only Sakhi. Deleted when the app is uninstalled.</td></tr>
+   <tr><td>Reminder times and texts</td><td>Android's private app settings for Sakhi</td><td>Only Sakhi and Android's alarm system</td></tr>
+   <tr><td>App-lock PIN</td><td>The PIN itself is <b>never saved</b>. Only a one-way scrambled code (salted SHA-256 hash) is stored, to check the PIN you type.</td><td>Nobody can read the PIN back from it</td></tr>
+   <tr><td>Backup file (optional)</td><td>Only when you tap <b>Save backup file</b>, to the place <b>you</b> pick (Downloads, Google Drive, etc.)</td><td>Anyone who gets that file. See page 7.</td></tr>
+   <tr><td>Notifications</td><td>Shown by Android on your screen</td><td>Anyone looking at your phone. Use Discreet mode if the phone is shared.</td></tr>
+  </table>
+  <h3>☁️ Google backup and moving to a new phone</h3>
+  <div class="card"><ul>
+   <li>Android's automatic <b>Google Drive backup is switched off</b> for Sakhi (<span class="pill">allowBackup="false"</span>), so your data is never uploaded to your Google account.</li>
+   <li>On Android 12 and newer, a direct phone-to-phone transfer (with a cable or Wi-Fi Direct when setting up a new phone) may still copy the app's data straight to the new phone. This goes phone to phone, not through a server.</li>
+   <li>The safest way to move phones is Sakhi's own <b>Save backup file</b> → <b>Restore from backup file</b>.</li>
+  </ul></div>
+  <div class="good">✅ <b>No account, no cloud, no sync.</b> There is no Sakhi server anywhere. Anshuva, the developer, cannot see your data either.</div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>3 / 8</div></div>
+</div>
+
+<!-- 4 PROOF -->
+<div class="page dense">
+ <div class="hbar"><div class="t">🔬 Why it cannot send data</div><img src="logo.jpg"></div>
+ <div class="inner tight">
+  <h2>🔬 Technical proof, layer by layer</h2>
+  <p class="lead">This page is for anyone who wants the technical detail. Several separate safeguards keep your data on the phone, and limit the only network use to Sakhi's own updates.</p>
+  <ol class="steps">
+   <li><b class="h">🌐 Internet only for updates</b>Since 1.1.0 <span class="pill">INTERNET</span> is used by the updater alone: HTTPS to GitHub's hosts only, every redirect checked, sending only the label <span class="pill">Sakhi/1.1.0</span>. The file's SHA-256, app name, version and signing key are checked before install.</li>
+   <li><b class="h">🧱 The screens cannot go online</b>The built-in web view is blocked from the network (<span class="pill">setBlockNetworkLoads(true)</span>).</li>
+   <li><b class="h">🧾 No network code in the screens</b>An audit of the app's screens (HTML/JavaScript) found zero network calls: no <span class="pill">fetch</span>, <span class="pill">XMLHttpRequest</span>, <span class="pill">WebSocket</span> or <span class="pill">sendBeacon</span>, and no web addresses. In the compiled code, network classes are used only by the updater.</li>
+   <li><b class="h">📦 No third-party libraries</b>The app's compiled code contains only its own classes (27 in 1.1.0). It has no Firebase, Google Analytics, Facebook SDK, advertising or crash-reporting libraries, which are the usual way apps leak data.</li>
+   <li><b class="h">🧭 Only its own built-in pages can open</b>The app's screen is a built-in web view that loads only pages packed inside the app (<span class="pill">file:///android_asset/</span>). Any attempt to open any other link is blocked in code.</li>
+   <li><b class="h">📊 Android WebView diagnostics turned off (v1.0.1)</b>Android's WebView component can upload anonymous usage statistics to Google when the phone's owner has agreed to that. Sakhi opts out (<span class="pill">WebView.MetricsOptOut = true</span>) and turns off Safe Browsing look-ups (<span class="pill">EnableSafeBrowsing = false</span>), which are not needed because Sakhi's screens never open websites.</li>
+   <li><b class="h">☁️ Cloud backup disabled</b><span class="pill">allowBackup="false"</span> stops Google Drive and USB (ADB) backups of the app's data.</li>
+   <li><b class="h">🔐 Signed release</b>The APK is signed with v2 and v3 signatures. Android checks these on install, so a modified copy of the file would fail the check or install as a different app (see page 8).</li>
+  </ol>
+  <div class="code">$ aapt2 dump permissions Sakhi-Period-Tracker.apk
+package: com.anshuva.sakhi
+uses-permission: POST_NOTIFICATIONS
+uses-permission: RECEIVE_BOOT_COMPLETED
+uses-permission: SCHEDULE_EXACT_ALARM  (maxSdkVersion=32)
+uses-permission: VIBRATE
+uses-permission: INTERNET               ← updater only
+uses-permission: REQUEST_INSTALL_PACKAGES</div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>4 / 8</div></div>
+</div>
+
+<!-- 5 CHECK YOURSELF -->
+<div class="page dense">
+ <div class="hbar"><div class="t">✅ Check it yourself</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>✅ Safe-install checklist (about 2 minutes)</h2>
+  <p class="lead">Anyone can confirm these points on their own phone. Menu names differ slightly between Samsung, Xiaomi, Vivo, Oppo, Realme and other brands.</p>
+  <ol class="steps">
+   <li><b class="h">📥 Get the APK only from Anshuva or Sakhi's GitHub releases page</b>Get it from Anshuva directly or from <span class="pill">github.com/AnshuvaGitrepo/sakhi/releases</span>, not from another website or a forwarded group message. After that, use <b>Settings › Check for updates</b>. Optionally, check its fingerprint on a computer: <span class="pill">certutil -hashfile Sakhi-Period-Tracker.apk SHA256</span> (Windows) or <span class="pill">sha256sum</span> (Linux/Mac). The result must match the SHA-256 value on page 8.</li>
+   <li><b class="h">🛡️ “Play Protect” or “Unknown app” warning</b>This appears for <b>every</b> app installed outside the Play Store. It does not mean the app is harmful. Tap <b>Install anyway</b>. Play Protect may offer to send the app file to Google for a scan; that sends only the APK, never your data.</li>
+   <li><b class="h">🔑 Check the permissions list</b><b>Settings → Apps → Sakhi → Permissions.</b> You should see only <b>Notifications</b> (and, after your first update, “Install unknown apps” under special access). There should be no Location, Contacts, Camera, Microphone, Files or SMS.</li>
+   <li><b class="h">🌐 Check data usage</b><b>Settings → Apps → Sakhi → Mobile data &amp; Wi-Fi</b> (or “Data usage”). It should show only a few KB per update check, and the size of each update you download. Nothing else uses data.</li>
+   <li><b class="h">📜 Check “All permissions” (if your phone shows it)</b>Under App info → ⋮ → <b>All permissions</b> (or “Other permissions”), you will see “Have full network access”: it is used only by Check for updates.</li>
+   <li><b class="h">✈️ Airplane-mode test</b>Turn on Airplane mode and use Sakhi: log a day, open the calendar, check Insights. Everything works, because only Check for updates needs the internet.</li>
+   <li><b class="h">🦠 Optional virus scan</b>Upload <b>only the APK file</b> to virustotal.com before installing. The file contains no personal data.</li>
+  </ol>
+  <div class="note">💡 If a copy of Sakhi ever asks for location, contacts, files, SMS, camera or microphone, <b>do not use it</b>. It is not the original app.</div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>5 / 8</div></div>
+</div>
+
+<!-- 6 PHONE SETTINGS -->
+<div class="page">
+ <div class="hbar"><div class="t">⚙️ Phone settings involved</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>⚙️ Which phone settings Sakhi touches</h2>
+  <p class="lead">Sakhi never changes your phone's settings by itself. A few settings affect whether reminders arrive, and you control all of them.</p>
+  <table>
+   <tr><th style="width:30%">Phone setting</th><th>What it does for Sakhi</th><th style="width:24%">Recommended</th></tr>
+   <tr><td><b>🔔 Notifications</b><br>Apps → Sakhi → Notifications</td><td>Allows reminders. If you turn this off, Sakhi shows an orange bar in its Settings; tapping it opens this page for you.</td><td>Allow</td></tr>
+   <tr><td><b>🔋 Battery</b><br>Apps → Sakhi → Battery</td><td>Some phones (Xiaomi, Vivo, Oppo, Realme, Samsung) stop background alarms to save battery, so reminders may not arrive. Sakhi uses almost no battery.</td><td>“No restrictions” or “Allow background activity”</td></tr>
+   <tr><td><b>⏰ Alarms &amp; reminders</b><br>Special app access (Android 12 only)</td><td>Lets reminders ring at the exact minute.</td><td>Allow (optional)</td></tr>
+   <tr><td><b>🔒 Lock-screen notifications</b><br>Settings → Notifications → Lock screen</td><td>Choose “Hide sensitive content” and the lock screen shows only “Sakhi”, not the reminder text.</td><td>Hide sensitive content (if the phone is shared)</td></tr>
+   <tr><td><b>🔐 Screen lock</b><br>Settings → Security</td><td>A phone PIN, pattern or fingerprint turns on Android's storage encryption, which protects Sakhi's file if the phone is lost.</td><td>Always use one</td></tr>
+  </table>
+  <h3>🔕 Settings Sakhi does NOT use or change</h3>
+  <div class="card"><ul>
+   <li>Wi-Fi, mobile data, Bluetooth, NFC or location services</li>
+   <li>Default apps, accessibility services, device-admin rights or “draw over other apps”</li>
+   <li>Your Google account, Play Store, contacts or calendar</li>
+   <li>Installing other apps or files. Sakhi cannot install anything.</li>
+  </ul></div>
+  <h3>🤫 Notification privacy inside Sakhi</h3>
+  <div class="grid2">
+   <div class="card"><b>Normal mode</b><br><span class="small">“Period expected in 2 days · Keep your pads/cup ready 🌸”</span></div>
+   <div class="card"><b>Discreet mode</b> (Settings → Reminders)<br><span class="small">“Sakhi · You have a reminder.” The word “period” is never shown.</span></div>
+  </div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>6 / 8</div></div>
+</div>
+
+<!-- 7 LIMITS -->
+<div class="page dense">
+ <div class="hbar"><div class="t">⚠️ Honest limits &amp; good habits</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>⚠️ What Sakhi does not protect against</h2>
+  <p class="lead">No app is perfectly secure. These are Sakhi's real limits, and the simple habit that covers each one.</p>
+  <div class="alert">🔓 <b>The app PIN is a lock, not encryption.</b> It stops someone from opening Sakhi on your phone. It does not scramble the saved file. The file is protected by Android's app sandbox and your phone's own screen lock and encryption. <b>Habit:</b> always keep a phone screen lock.</div>
+  <div class="alert">📄 <b>Backup files are readable.</b> A backup is a plain text (JSON) file. Anyone who gets it can read your history. <b>Habit:</b> keep it in a private place such as your own Google Drive or Downloads. Never share it in a chat or group.</div>
+  <div class="note">🗑️ <b>Uninstalling deletes everything.</b> With no cloud copy, uninstalling Sakhi, a factory reset or a lost phone means the data is gone. <b>Habit:</b> save a backup file once a month.</div>
+  <div class="note">🪟 <b>Recent-apps preview.</b> Android's recent-apps screen can show a small picture of Sakhi's last screen. <b>Habit:</b> close Sakhi from recent apps if someone else uses your phone.</div>
+  <div class="note">🔄 <b>Updates from inside the app.</b> Since 1.1.0, <b>Settings › Check for updates</b> downloads new versions from Sakhi's GitHub releases and checks them before Android installs them; nothing updates by itself. Installing a file by hand? Check the signer fingerprint on page 8. A genuine update installs over the old app and keeps your data.</div>
+  <div class="note">🩺 <b>Not medical or birth control.</b> Predictions and fertile days are estimates. Do not use them to avoid pregnancy, and see a doctor for health concerns.</div>
+  <h3>🛡️ Recommended setup</h3>
+  <ol class="steps">
+   <li><b class="h">Phone screen lock on</b>A PIN, pattern or fingerprint.</li>
+   <li><b class="h">Sakhi App lock on</b>Settings → Privacy &amp; security → App lock (PIN), with a hint only you understand.</li>
+   <li><b class="h">Discreet notifications on, if the phone is shared</b>Also set the lock screen to hide sensitive content.</li>
+   <li><b class="h">Monthly backup, kept privately</b>Settings → Backup &amp; restore → Save backup file.</li>
+  </ol>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>7 / 8</div></div>
+</div>
+
+<!-- 8 TECH + SOURCES -->
+<div class="page">
+ <div class="hbar"><div class="t">🧾 Technical details &amp; sources</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>🧾 App identity &amp; fingerprints</h2>
+  <table>
+   <tr><th style="width:30%">Item</th><th>Value</th></tr>
+   <tr><td>App name / package</td><td>Sakhi · <span class="pill">com.anshuva.sakhi</span></td></tr>
+   <tr><td>Version</td><td>1.1.0 (version code 3)</td></tr>
+   <tr><td>Supported Android</td><td>Android 7.0 (API 24) and newer · targets Android 14 (API 34)</td></tr>
+   <tr><td>APK size</td><td>about 162 KB</td></tr>
+   <tr><td>APK file SHA-256</td><td><span class="pill">d3ef7cf9af42fc6c42f98ac24b569260<br>c39b8e58f5451d70486262a67bcaf527</span></td></tr>
+   <tr><td>Signer</td><td>CN=Anshuva Samanta, O=Sakhi, C=IN</td></tr>
+   <tr><td>Signer certificate SHA-256</td><td><span class="pill">6bb2ba8b597f4d7a4cbfca4cfd3edd91<br>3d761bee6c91d9285ceb60b38794f4f9</span></td></tr>
+   <tr><td>Signature schemes</td><td>APK Signature Scheme v2 and v3 (verified with apksigner)</td></tr>
+   <tr><td>Components</td><td>1 screen (MainActivity) · alarm receiver (private, not exported) · boot receiver (exported, as Android requires for start-up events; it can only re-set reminders) · update receiver (private, not exported; only receives the installer's result)</td></tr>
+  </table>
+  <p class="small">The APK SHA-256 identifies this exact file. The signer certificate SHA-256 stays the same for all future genuine updates. Android Studio's or apksigner's <span class="pill">apksigner verify --print-certs</span> shows it.</p>
+  <h2>📚 Sources</h2>
+  <div class="src"><img src="q1.svg"><div><b>Android Developers: Connect to the network</b><br><span class="small">Network operations require the INTERNET permission in the manifest.</span><div class="u">developer.android.com/develop/connectivity/network-ops/connecting</div></div></div>
+  <div class="src"><img src="q2.svg"><div><b>Android Developers: Manage WebView objects</b><br><span class="small">WebView metrics opt-out (MetricsOptOut) and Safe Browsing (EnableSafeBrowsing) settings.</span><div class="u">developer.android.com/develop/ui/views/layout/webapps/managing-webview</div></div></div>
+  <div class="src"><img src="q3.svg"><div><b>Android Developers: Backup leaks (OWASP MASVS-STORAGE)</b><br><span class="small">allowBackup="false" stops cloud and ADB backups; device-to-device migration still works on Android 12+.</span><div class="u">developer.android.com/privacy-and-security/risks/backup-leaks</div></div></div>
+  <p class="small">Findings come from inspecting Sakhi v1.1.0 itself (manifest, compiled code and app files) on 31 December 2026.</p>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · Security Brief</div><div>Sakhi – Privacy &amp; Security</div><div>8 / 8</div></div>
+</div>
+</body></html>

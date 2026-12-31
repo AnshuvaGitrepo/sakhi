@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Sakhi – Updating the app (v1.1.0)</title>
+<!-- Source of deliverables/Sakhi - Updating the app.pdf (User Guide addendum for 1.1.0). Same look as the privacy brief.
+     Render: msedge --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=<pdf> file:///.../docs/updating-guide-source.html
+     Screenshots in docs/updating/ come from scripts/media/vid_capture.py scene 8 (mocked updater, example version 1.1.1). -->
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Color Emoji",sans-serif;color:#1d2438;font-size:10.4pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,.pop{font-family:Poppins,"Noto Color Emoji",sans-serif}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.inner{padding:30mm 16mm 22mm}
+/* header/footer */
+.hbar{position:absolute;top:0;left:0;right:0;height:19mm;background:linear-gradient(90deg,#0d1530,#16224a);border-bottom:2.2px solid #d4ad3f;display:flex;align-items:center;justify-content:space-between;padding:0 16mm;color:#fff}
+.hbar .t{font-family:Poppins;font-weight:600;font-size:13.5pt}
+.hbar img{width:11mm;height:11mm;border-radius:50%;border:1.5px solid #d4ad3f;object-fit:cover}
+.foot{position:absolute;bottom:0;left:0;right:0;height:13mm;border-top:1px solid #e6e0cf;display:flex;align-items:center;justify-content:space-between;padding:0 16mm;font-size:8pt;color:#6b7280}
+.foot .l{display:flex;align-items:center;gap:7px}
+.foot img{width:6.5mm;height:6.5mm;border-radius:50%;object-fit:cover;border:1px solid #d4ad3f}
+h2{font-size:14.5pt;color:#0d1530;margin:0 0 3mm;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d4ad3f,rgba(212,173,63,0))}
+h3{font-size:11pt;color:#16224a;margin:4mm 0 2mm}
+p{margin:0 0 2.6mm}
+.lead{font-size:11pt;color:#16224a}
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:10px;overflow:hidden;border:1px solid #e3e6ef;margin:2mm 0 4mm;font-size:9.4pt}
+th{background:#16224a;color:#fff;text-align:left;padding:7px 9px;font-family:Poppins;font-weight:600;font-size:9.2pt}
+td{padding:6.5px 9px;border-top:1px solid #eceef4;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfd}
+.ok{color:#0f7a54;font-weight:700}.no{color:#b42318;font-weight:700}
+/* cards */
+.card{background:#f5f6f9;border-radius:10px;padding:4mm 5mm;margin:0 0 3.5mm}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding-left:15px;position:relative;margin:1.4mm 0}
+.card li::before{content:"▸";color:#d4ad3f;position:absolute;left:0;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.pill{display:inline-block;font-family:"DejaVu Sans Mono",monospace;font-size:8.4pt;background:#0d1530;color:#f0d27a;border-radius:6px;padding:1px 7px;margin:1px 0}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:8.3pt;background:#0d1530;color:#f0d27a;border-radius:8px;padding:3mm 4mm;white-space:pre-wrap;word-break:break-all;margin:2mm 0 3mm}
+.note{background:#fff7e6;border-left:4px solid #e0a019;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+.alert{background:#fdecec;border-left:4px solid #c62828;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+.good{background:#e8f6f0;border-left:4px solid #0f7a54;border-radius:8px;padding:3mm 4mm;margin:0 0 3.5mm;font-size:9.8pt}
+/* flow */
+.flow{background:linear-gradient(135deg,#0d1530,#16224a);border-radius:12px;padding:5mm;display:flex;align-items:stretch;gap:2.5mm;margin:2mm 0 4mm}
+.flow .st{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(212,173,63,.45);border-radius:9px;padding:3mm;color:#fff;font-size:8.6pt;text-align:center}
+.flow .st b{display:block;font-family:Poppins;color:#f0d27a;font-size:9.6pt;margin:1mm 0}
+.flow .st .e{font-size:16pt}
+.flow .ar{color:#d4ad3f;font-size:16pt;align-self:center}
+.flow .st.x{border-color:#e05a5a;background:rgba(224,90,90,.12)}
+.flow .st.x b{color:#ff9a9a}
+/* numbered checklist */
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#f5f6f9;border-radius:10px;padding:3.2mm 4mm 3.2mm 14mm;position:relative;margin:0 0 2.6mm}
+.steps li::before{content:counter(s);position:absolute;left:3.5mm;top:3mm;width:7mm;height:7mm;border-radius:50%;background:#0d1530;color:#f0d27a;font-family:Poppins;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9.5pt}
+.steps li b.h{font-family:Poppins;color:#16224a;display:block;margin-bottom:.5mm}
+/* cover */
+.hero{height:150mm;background:linear-gradient(160deg,#0d1530 0%,#16224a 70%,#1d2d5e 100%);position:relative;color:#fff;padding:20mm 16mm 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(212,173,63,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,173,63,.07) 1px,transparent 1px);background-size:9mm 9mm}
+.hero>*{position:relative}
+.tag{display:inline-block;border:1px solid #d4ad3f;color:#f0d27a;border-radius:99px;padding:1.2mm 4mm;font-size:8.6pt;letter-spacing:.8px;text-transform:uppercase;font-weight:600}
+.logo-c{position:absolute;right:16mm;top:16mm;width:34mm;height:34mm;border-radius:50%;border:2.5px solid #d4ad3f;box-shadow:0 0 0 5px rgba(212,173,63,.18);object-fit:cover}
+.hero h1{font-size:30pt;line-height:1.12;margin:8mm 0 3mm;font-weight:700}
+.hero h1 span{color:#f0d27a;display:block}
+.hero .sub{font-size:11.5pt;color:#cdd3e6;max-width:135mm}
+.chips{display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:6mm}
+.chips span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:1.3mm 3.6mm;font-size:8.8pt}
+.by{margin-top:6mm;font-size:9.4pt;color:#cdd3e6}.by b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:-19mm 16mm 0;position:relative}
+.stat{background:#fff;border-radius:11px;border-top:3.5px solid #d4ad3f;box-shadow:0 6px 18px rgba(13,21,48,.14);padding:4mm 3mm;text-align:center}
+.stat .v{font-family:Poppins;font-weight:700;font-size:21pt;color:#0d1530;line-height:1.1}
+.stat .k{font-size:8.4pt;color:#5b6478;margin-top:1mm}
+.tldr{margin:7mm 16mm 0;border:2px solid #d4ad3f;border-radius:12px;padding:4.5mm 5.5mm;background:#fffcf3}
+.tldr b.h{font-family:Poppins;color:#0d1530;font-size:11pt}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 16mm 0}
+.vd{border-radius:11px;padding:4mm;background:#f5f6f9;border:1px solid #e3e6ef}
+.vd .q{font-size:8.8pt;color:#5b6478}.vd .a{font-family:Poppins;font-weight:700;font-size:15pt;margin:1mm 0}
+.vd .a.g{color:#0f7a54}.vd .d{font-size:8.6pt;color:#40485c}
+.src{display:flex;gap:4mm;align-items:center;background:#f5f6f9;border-radius:10px;padding:3mm;margin:0 0 3mm}
+.src img{width:22mm;height:22mm}
+.src .u{font-family:"DejaVu Sans Mono",monospace;font-size:7.6pt;color:#16224a;word-break:break-all}
+.small{font-size:8.8pt;color:#5b6478}
+.tight{font-size:9.7pt;line-height:1.42}.tight .steps li{padding:2.5mm 4mm 2.5mm 14mm;margin-bottom:2mm}.tight .steps li::before{top:2.4mm}.tight .flow{padding:4mm;margin-bottom:3mm}.tight table{margin-bottom:3mm}.tight .lead{font-size:10.4pt}.tight .code{padding:2.5mm 4mm}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 3mm}
+.shots figure{margin:0;text-align:center}
+.shots img{width:33mm;border:3px solid #0d1530;border-radius:12px;display:block;margin:0 auto}
+.shots figcaption{font-size:8.4pt;color:#4b5563;margin-top:1.6mm;font-weight:600}
+.addtitle{font-family:Poppins;font-size:20pt;font-weight:700;color:#0d1530;margin:0 0 1mm}
+.addsub{font-size:10.5pt;color:#16224a;margin:0 0 4mm}
+/* compact layout for the pages that grew with the 1.1.0 update section (same look, slightly tighter) */
+.page.dense .inner{padding-top:27mm}
+.page.dense .lead{font-size:10.2pt;margin:0 0 2mm}
+.page.dense h2{margin-bottom:2mm}
+.page.dense h3{margin:2.6mm 0 1.4mm}
+.page.dense table{font-size:8.7pt;margin:1.5mm 0 3mm}
+.page.dense th{padding:5px 8px;font-size:8.7pt}
+.page.dense td{padding:4.2px 8px}
+.page.dense .steps li{padding:2.3mm 3.5mm 2.3mm 13mm;margin:0 0 1.8mm;font-size:9pt}
+.page.dense .steps li::before{top:2.2mm}
+.page.dense .note,.page.dense .good{padding:2.2mm 3.5mm;margin:0 0 2.4mm;font-size:9pt}
+.page.dense .code{font-size:7.6pt;padding:2.2mm 3.5mm;margin:1.5mm 0 2mm}
+.page.dense .card{padding:3mm 4mm;margin:0 0 2.6mm}
+.page.dense .card li{margin:.9mm 0}
+</style></head><body>
+
+<div class="page dense">
+ <div class="hbar"><div class="t">⬆️ Updating Sakhi</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <div class="addtitle">Update Sakhi from inside the app</div>
+  <p class="addsub">New in version 1.1.0 · an addendum to the Sakhi User Guide · 31 December 2026</p>
+  <p class="lead">From version 1.1.0, Sakhi can update itself. You don't need to look for a new file: Sakhi checks for a newer version, downloads it, checks it, and hands it to Android to install. <b>All your period dates, diary entries, PIN and settings are kept.</b></p>
+  <div class="shots">
+   <figure><img src="updating/u1_settings.jpg"><figcaption>1 · Settings › App updates</figcaption></figure>
+   <figure><img src="updating/u2_available.jpg"><figcaption>2 · A new version is available</figcaption></figure>
+   <figure><img src="updating/u4_checked.jpg"><figcaption>3 · Checked and ready to install</figcaption></figure>
+  </div>
+  <h2>📲 Update in a few taps</h2>
+  <ol class="steps">
+   <li><b class="h">Open Settings › App updates › Check for updates</b>Sakhi asks GitHub whether a newer version exists. Only the version number is read; nothing about you is sent.</li>
+   <li><b class="h">Tap Download update</b>You see the new version number, what is new and the size. The file downloads inside the app, with a progress bar and a Cancel button.</li>
+   <li><b class="h">Tap Install update</b>When Sakhi says <b>Checked</b>, it has confirmed the file's checksum, that it really is Sakhi, that it is newer, and that it carries Sakhi's own signature.</li>
+   <li><b class="h">Tap Update in Android's window</b>Android asks <i>“Do you want to update this app?”</i>. Sakhi restarts, shows <i>“Sakhi updated to v…”</i>, and all your data is still there.</li>
+  </ol>
+  <div class="note">💡 <b>Never uninstall Sakhi to update it</b>: uninstalling deletes your data. Updates always install over the old version.</div>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · User Guide addendum</div><div>Sakhi – Updating the app (v1.1.0)</div><div>1 / 2</div></div>
+</div>
+
+<div class="page dense">
+ <div class="hbar"><div class="t">⬆️ Updating Sakhi</div><img src="logo.jpg"></div>
+ <div class="inner">
+  <h2>🔓 The first time only</h2>
+  <div class="shots">
+   <figure><img src="updating/u3_downloading.jpg"><figcaption>Downloading inside the app</figcaption></figure>
+   <figure><img src="updating/u5_permission.jpg"><figcaption>One-time permission step</figcaption></figure>
+   <figure><img src="updating/u6_waiting.jpg"><figcaption>Waiting for Android's installer</figcaption></figure>
+  </div>
+  <ol class="steps">
+   <li><b class="h">Tap Open setting</b>Android needs your permission for Sakhi to install its own updates.</li>
+   <li><b class="h">Turn on “Allow from this source”, then go back</b>The install continues by itself. Android never asks this again.</li>
+  </ol>
+  <h2>🛡️ Is it safe?</h2>
+  <div class="grid2">
+   <div class="card"><ul>
+    <li>Sakhi only talks to <b>GitHub</b>, and only to fetch its own new version.</li>
+    <li>It sends <b>none</b> of your data: no dates, diary, name or PIN.</li>
+    <li>Nothing updates by itself. You decide when to download and install.</li>
+   </ul></div>
+   <div class="card"><ul>
+    <li>A file that fails any check is <b>deleted</b> and nothing is installed.</li>
+    <li>Android also checks the signature: a fake “Sakhi” cannot replace the real one.</li>
+    <li>Everything else in Sakhi still works with no internet at all.</li>
+   </ul></div>
+  </div>
+  <h2>❓ Good to know</h2>
+  <ol class="steps">
+   <li><b class="h">Check weekly (optional, off by default)</b>Turn it on under <b>App updates</b> and Sakhi tells you when a new version is out.</li>
+   <li><b class="h">“Couldn't reach GitHub”</b>You are offline or the network is busy. Try again later.</li>
+   <li><b class="h">Coming from version 1.0.1?</b>Version 1.0.1 has no update button. Install the 1.1.0 file once, on top of the old app; from then on, use <b>Check for updates</b>.</li>
+  </ol>
+ </div>
+ <div class="foot"><div class="l"><img src="logo.jpg">Anshuva Samanta · User Guide addendum</div><div>Sakhi – Updating the app (v1.1.0)</div><div>2 / 2</div></div>
+</div>
+</body></html>

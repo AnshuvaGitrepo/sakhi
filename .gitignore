@@ -1,0 +1,16 @@
+# build output
+build/
+*.idsig
+__pycache__/
+
+# secrets – never commit the signing key to a public repo
+keystore/*.jks
+
+# large binaries (keep locally / attach to releases instead)
+release/*.apk
+deliverables/*.mp4
+
+# never commit: the signing key folder (key + its notes), built APKs and release assets
+keystore/
+release/
+deliverables/
