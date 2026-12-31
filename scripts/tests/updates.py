@@ -5,6 +5,7 @@ ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__fil
 from playwright.async_api import async_playwright
 URL = 'file:///' + ROOT.lstrip('/') + '/app/assets/index.html'
 APP = ROOT + '/app'
+VER = re.search(r'versionName="([^"]+)"', open(APP + '/AndroidManifest.xml', encoding='utf-8').read()).group(1)
 results = []
 def check(name, cond, info=''):
     results.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name + (('  -> ' + str(info)) if not cond else ''))
@@ -50,12 +51,12 @@ async def main():
         E = pg.evaluate; W = pg.wait_for_timeout
         await pg.goto(URL); await W(400)
         await E("window._sakhi.setTab('settings')"); await W(100)
-        check('app shows version 1.1.0 in Settings', 'Version 1.1.0' in await pg.inner_text('#view'))
+        check('app shows its version in Settings', ('Version ' + VER) in await pg.inner_text('#view'))
         await E("window._sakhi.setTab('today')")
         check('weekly update check is off by default', await E("window._sakhi.S().update.auto===false"))
         await E("window._sakhi.setTab('settings')"); await W(150)
         txt = await pg.inner_text('#view')
-        check('Settings shows App updates, Check for updates and Check weekly', 'App updates' in txt and 'Check for updates' in txt and 'Check weekly' in txt and 'Version 1.1.0' in txt, txt[-400:])
+        check('Settings shows App updates, Check for updates and Check weekly', 'App updates' in txt and 'Check for updates' in txt and 'Check weekly' in txt and ('Version ' + VER) in txt, txt[-400:])
         check('privacy line says it goes online only for updates', 'only to check for its own updates' in txt)
         await E("window.Android.updCheck=undefined;window._sakhi.checkUpdate(true)"); await W(50)
         check('without the native updater: friendly message', 'Android app' in await pg.inner_text('#toast'))
@@ -90,7 +91,7 @@ async def main():
         await E("document.getElementById('sheetBg').click();window._sakhi.UPD().st='idle';window.__fail='net';window._sakhi.checkUpdate(false)"); await W(150)
         check('automatic check stays silent on errors', await E("document.getElementById('sheetWrap').classList.contains('hidden')&&window._sakhi.UPD().st==='idle'"))
         await E("window.__fail=null;window._sakhi.S().update.lastVer='1.0.1';window._sakhi.updStartup()"); await W(1300)
-        check('version after update is remembered, with an Updated message', await E("window._sakhi.S().update.lastVer==='1.1.0'") and 'updated to v1.1.0' in await pg.inner_text('#toast'))
+        check('version after update is remembered, with an Updated message', await E("window._sakhi.S().update.lastVer") == VER and ('updated to v' + VER) in await pg.inner_text('#toast'))
         await E("window._sakhi.setTab('settings')"); await W(100)
         await pg.click('label.sw:has(#uAuto)'); await W(100)
         check('weekly check switch saves', await E("window._sakhi.S().update.auto===true") and 'Weekly update check on' in await pg.inner_text('#toast'))

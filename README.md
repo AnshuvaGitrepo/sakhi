@@ -27,7 +27,7 @@
 
 | File | What it is | Notes |
 | --- | --- | --- |
-| [`Sakhi-Period-Tracker-v1.1.0.apk`](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) | The app, for Android 7 and newer | Signed with the same key as every earlier version, so it installs over them and keeps your data. |
+| [`Sakhi-Period-Tracker-v1.1.1.apk`](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) | The app, for Android 7 and newer | Signed with the same key as every earlier version, so it installs over them and keeps your data. |
 | [`Sakhi-Updating-the-app-v1.1.0.pdf`](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) | How to update from inside the app, 2 pages | New in 1.1.0. |
 | [`Sakhi-Privacy-and-Security-Brief-v1.1.0.pdf`](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) | Privacy and security brief, 8 pages | Every permission and connection, and how to check them yourself. |
 | [`Sakhi-How-to-use-v1.1.0.mp4`](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) | Video tutorial, 2 min 32 s | 8 short steps. |
@@ -79,14 +79,14 @@
 
 ## Install
 
-1. Download `Sakhi-Period-Tracker-v1.1.0.apk` from the [latest release](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) on your phone.
+1. Download `Sakhi-Period-Tracker-v1.1.1.apk` from the [latest release](https://github.com/AnshuvaGitrepo/sakhi/releases/latest) on your phone.
 2. Open it. If Android asks, allow installs from that app (your browser or Files), then tap **Install**.
 3. If Play Protect says "Unsafe app blocked", tap **More details**, then **Install anyway**. This message is normal for apps that don't come from the Play Store.
 4. Already have an older Sakhi? Install on top of it. **Never uninstall first**, because that deletes your data.
 
 **Updating later:** from 1.1.0 on, open **Settings › App updates › Check for updates**. The first time, Android asks you to allow "Install unknown apps" for Sakhi.
 
-To check the file yourself: `sha256sum Sakhi-Period-Tracker-v1.1.0.apk` must match `SHA256SUMS.txt`, and `apksigner verify --print-certs` must show certificate SHA-256 `6bb2ba8b597f4d7a4cbfca4cfd3edd913d761bee6c91d9285ceb60b38794f4f9`.
+To check the file yourself: `sha256sum Sakhi-Period-Tracker-v1.1.1.apk` must match `SHA256SUMS.txt`, and `apksigner verify --print-certs` must show certificate SHA-256 `6bb2ba8b597f4d7a4cbfca4cfd3edd913d761bee6c91d9285ceb60b38794f4f9`.
 
 ## Build from source
 
@@ -131,6 +131,7 @@ Both scripts check that the version in the manifest matches `app.js`, then compi
 
 | Version | Changes |
 | --- | --- |
+| 1.1.1 | Test release for the in-app updater (no feature changes); the 1.1.0 guides still apply |
 | 1.1.0 | In-app updates from GitHub Releases, checked before install; optional weekly check; backup date kept after a restart |
 | 1.0.1 | WebView usage metrics and Safe Browsing look-ups turned off |
 | 1.0.0 | First release: onboarding, Today, Calendar, Insights, diary, reminders, PIN lock, backup, in English, Hindi and Bengali |

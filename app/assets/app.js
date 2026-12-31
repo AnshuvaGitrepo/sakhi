@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 
-var VERSION = '1.1.0';
+var VERSION = '1.1.1';
 var DAY = 86400000;
 var NB = window.Android || null;          // native bridge (null when testing in a browser)
 

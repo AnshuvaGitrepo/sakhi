@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-31 (versionCode 4)
+- Test release for the in-app updater: install 1.1.0, then update to 1.1.1 from **Settings › App updates › Check for updates**. No feature changes.
+- The 1.1.0 privacy brief, update guide and video still apply.
+
 ## 1.1.0 — 2026-12-31 (versionCode 3)
 - **In-app updates** (Settings › App updates): *Check for updates* reads Sakhi's latest GitHub release; *Download
   update* fetches the APK inside the app; the file is checked (SHA-256 vs `SHA256SUMS.txt`, package, newer version,
