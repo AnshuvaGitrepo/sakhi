@@ -21,7 +21,8 @@ Today the unit setting only changes the input label; values are stored as typed 
 - [ ] Optional Gradle/AGP build for Android Studio users.
 
 ## Done
-- 1.1.0 (2026-12-31): in-app updates from GitHub Releases (see CHANGELOG). Needs the public repo `AnshuvaGitrepo/sakhi` and a real-phone update test.
+- 1.1.0 (2026-12-31): in-app updates from GitHub Releases (see CHANGELOG), published at `AnshuvaGitrepo/sakhi`.
+- 1.1.1 (2026-12-31): test release. **Real-phone test passed:** 1.1.0 updated itself to 1.1.1 from *Check for updates*, all data was kept, and About showed 1.1.1.
 
 ## Won't do
 - Any online sync, account, analytics or ads (breaks the privacy promise). The internet is used only by the updater.

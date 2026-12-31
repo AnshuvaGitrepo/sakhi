@@ -116,7 +116,8 @@ Both scripts check that the version in the manifest matches `app.js`, then compi
 - `scripts/tests/flows.py`: onboarding, late period, start and end a period, day log, plan ahead, PIN lock, backup import and the Back button, with `errors: []`. Its output is identical to version 1.0.1.
 - Translation-key check: every key exists in English, Hindi and Bengali.
 - The APK is built, signed with the release key (v2 and v3 schemes), zip-aligned and verified with `apksigner`.
-- **Not tested yet:** these tests run the screens in Chromium with a mocked Android side. The in-app update (GitHub download, checks and Android's installer) hasn't been run on a physical phone yet.
+- **Real-phone update test:** passed on a physical phone. Sakhi 1.1.0 found 1.1.1 under *Check for updates*, downloaded and checked it, and Android installed it. All data was kept, and About showed 1.1.1.
+- **Limits:** the automated tests run the screens in Chromium with a mocked Android side. The real-phone test covered the normal update path on one phone. The refusal paths (wrong checksum, wrong signing key, an older version) are checked in code but haven't been triggered on a phone.
 
 ## Privacy and security
 
